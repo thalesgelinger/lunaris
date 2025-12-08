@@ -3,6 +3,20 @@
 
 local M = {}
 
+-- Noop suite: swallows all operations when not in test mode
+function M.noop()
+    local noop = {}
+    setmetatable(noop, {
+        __index = function(t, k)
+            return function() end
+        end,
+        __newindex = function(t, k, v)
+            -- Silently ignore all assignments
+        end,
+    })
+    return noop
+end
+
 -- Reserved function names that are not tests
 local RESERVED = {
     init = true,

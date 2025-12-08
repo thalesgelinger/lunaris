@@ -33,6 +33,14 @@ end
 test:run()
 ```
 
+Run with `LUNARIS=true` to execute tests:
+
+```bash
+LUNARIS=true lua your_file.lua
+```
+
+Without the env var, only non-test code runs (app mode).
+
 ## Usage
 
 ### Creating a Test Suite
@@ -78,6 +86,37 @@ end
 function test.after_each(ctx)
     cleanup(ctx.temp_file)
 end
+```
+
+### Tests Alongside Implementation
+
+Write tests and implementation in the same file. Control execution with the `LUNARIS` env var:
+
+```lua
+local test = require("lunaris")("My App")
+local assert = require("assert")
+
+local function add(a, b)
+    return a + b
+end
+
+function test.should_add()
+    assert.equal(2, add(1, 1))
+end
+
+print("Result: " .. add(5, 3))
+test:run()
+```
+
+```bash
+# Run app only (tests skipped)
+lua myfile.lua
+# Output: Result: 8
+
+# Run with tests
+LUNARIS=true lua myfile.lua
+# Output: Result: 8
+#         ✓ should_add
 ```
 
 ### Nested Groups
